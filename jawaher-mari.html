@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎮 رحلة جواهر 23</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Tahoma;
+  background: #ffd6e8;
+  text-align: center;
+}
+
+#game {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  background: #87ceeb;
+  overflow: hidden;
+}
+
+.player {
+  width: 30px;
+  height: 30px;
+  background: #ff1493;
+  position: absolute;
+  left: 20px;
+  bottom: 40px;
+}
+
+.platform {
+  position: absolute;
+  background: #654321;
+  height: 10px;
+}
+
+#ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 40px;
+  background: #654321;
+}
+
+#goal {
+  position: absolute;
+  width: 25px;
+  height: 40px;
+  background: gold;
+  right: 20px;
+  bottom: 40px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 15px;
+}
+
+.controls button {
+  font-size: 24px;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 12px;
+  background: #ff69b4;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<h3>🎂 رحلة جواهر – 23 🎉</h3>
+
+<div id="game">
+  <div id="player" class="player"></div>
+
+  <div class="platform" style="width:80px; left:100px; bottom:120px;"></div>
+  <div class="platform" style="width:80px; left:220px; bottom:170px;"></div>
+  <div class="platform" style="width:80px; left:340px; bottom:220px;"></div>
+
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مغامرة عيد الميلاد للجوال</title>
+    <style>
+        * { touch-action: none; } /* يمنع التمرير الافتراضي أثناء اللعب */
+        body { margin: 0; overflow: hidden; background: #fdf0d5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        #game-container { position: relative; width: 100vw; height: 100vh; background: radial-gradient(circle, #ffafcc, #bde0fe); }
+        
+        #player { 
+            position: absolute; width: 60px; height: 60px; 
+            font-size: 45px; display: flex; align-items: center; 
+            justify-content: center; z-index: 10;
+            transition: transform 0.1s ease-out;
+            pointer-events: none; /* لكي لا يتداخل مع لمس الشاشة */
+        }
+
+        .gift { 
+            position: absolute; width: 50px; height: 50px; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 35px; animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        #ui { 
+            position: fixed; top: 15px; left: 50%; transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.8); padding: 8px 25px; 
+            border-radius: 30px; font-weight: bold; font-size: 18px; color: #ff0a54;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 100;
+        }
+
+        #message-box {
+            display: none; position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); background: white;
+            width: 80%; padding: 30px; border-radius: 20px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 1000;
+        }
+
+        h1 { color: #ff4d6d; margin-bottom: 10px; font-size: 24px; }
+        p { font-size: 18px; color: #333; }
+        button {
+            margin-top: 20px; padding: 12px 30px; font-size: 18px; 
+            background: #ff4d6d; color: white; border: none; border-radius: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="ui">🎈 الهدايا: <span id="score">0</span> / 7</div>
+
+<div id="game-container">
+    <div id="player">🏃‍♂️</div>
+</div>
+
+<div id="message-box">
+    <h1>🥳 عيد ميلاد سعيد! 🥳</h1>
+    <p>لقد جمعت كل ذكريات السنة الماضية بنجاح!</p>
+    <p>أتمنى لك عاماً مليئاً بالحب والمغامرات الجديدة.</p>
+    <button onclick="location.reload()">العب مرة أخرى</button>
+</div>
+
+<script>
+    const player = document.getElementById('player');
+    const container = document.body;
+    const scoreElement = document.getElementById('score');
+    const messageBox = document.getElementById('message-box');
+    
+    let score = 0;
+    const totalGifts = 7;
+
+    // تحريك اللاعب باللمس
+    container.addEventListener('touchstart', movePlayer);
+    container.addEventListener('touchmove', movePlayer);
+
+    function movePlayer(e) {
+        e.preventDefault();
+        const touch = e.touches[0];
+        // وضع اللاعب في منتصف الإصبع
+        player.style.left = (touch.clientX - 30) + 'px';
+        player.style.top = (touch.clientY - 30) + 'px';
+        checkCollision();
+    }
+
+    function createGift() {
+        const gift = document.createElement('div');
+        gift.className = 'gift';
+        const items = ['🎁', '🎂', '🎉', '🌟', '🧁', '💖'];
+        gift.innerHTML = items[Math.floor(Math.random() * items.length)];
+        
+        // التأكد من ظهور الهدايا داخل حدود الشاشة
+        const x = Math.random() * (window.innerWidth - 60);
+        const y = Math.random() * (window.innerHeight - 100) + 50;
+        
+        gift.style.left = x + 'px';
+        gift.style.top = y + 'px';
+        document.getElementById('game-container').appendChild(gift);
+    }
+
+    function checkCollision() {
+        const gifts = document.querySelectorAll('.gift');
+        const playerRect = player.getBoundingClientRect();
+
+        gifts.forEach(gift => {
+            const giftRect = gift.getBoundingClientRect();
+            
+            // منطقة تصادم بسيطة
+            if (!(playerRect.right < giftRect.left || 
+                playerRect.left > giftRect.right || 
+                playerRect.bottom < giftRect.top || 
+                playerRect.top > giftRect.bottom)) {
+                
+                gift.remove();
+                score++;
+                scoreElement.innerText = score;
+
+                if (score < totalGifts) {
+                    createGift();
+                } else {
+                    messageBox.style.display = 'block';
+                }
+            }
+        });
+    }
+
+    // ابدأ اللعبة بأول هدية
+    createGift();
+</script>
+</body>
+</html>
